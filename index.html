@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WAEC Aggregate & Admission Checker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>WAEC Admission Checker</h1>
+
+      <form id="calcForm">
+        <select required>
+          <option value="">English</option>
+          <option value="1">A1</option>
+          <option value="2">B2</option>
+          <option value="3">B3</option>
+          <option value="4">C4</option>
+          <option value="5">C5</option>
+          <option value="6">C6</option>
+          <option value="7">D7</option>
+          <option value="8">E8</option>
+          <option value="9">F9</option>
+        </select>
+
+        <select required>
+          <option value="">Maths</option>
+          <option value="1">A1</option>
+          <option value="2">B2</option>
+          <option value="3">B3</option>
+          <option value="4">C4</option>
+          <option value="5">C5</option>
+          <option value="6">C6</option>
+          <option value="7">D7</option>
+          <option value="8">E8</option>
+          <option value="9">F9</option>
+        </select>
+
+        <select required>
+          <option value="">Science</option>
+          <option value="1">A1</option>
+          <option value="2">B2</option>
+          <option value="3">B3</option>
+          <option value="4">C4</option>
+          <option value="5">C5</option>
+          <option value="6">C6</option>
+          <option value="7">D7</option>
+          <option value="8">E8</option>
+          <option value="9">F9</option>
+        </select>
+
+        <select required>
+          <option value="">Elective 1</option>
+          <option value="1">A1</option>
+          <option value="2">B2</option>
+          <option value="3">B3</option>
+          <option value="4">C4</option>
+          <option value="5">C5</option>
+          <option value="6">C6</option>
+          <option value="7">D7</option>
+          <option value="8">E8</option>
+          <option value="9">F9</option>
+        </select>
+
+        <select required>
+          <option value="">Elective 2</option>
+          <option value="1">A1</option>
+          <option value="2">B2</option>
+          <option value="3">B3</option>
+          <option value="4">C4</option>
+          <option value="5">C5</option>
+          <option value="6">C6</option>
+          <option value="7">D7</option>
+          <option value="8">E8</option>
+          <option value="9">F9</option>
+        </select>
+
+        <select required>
+          <option value="">Elective 3</option>
+          <option value="1">A1</option>
+          <option value="2">B2</option>
+          <option value="3">B3</option>
+          <option value="4">C4</option>
+          <option value="5">C5</option>
+          <option value="6">C6</option>
+          <option value="7">D7</option>
+          <option value="8">E8</option>
+          <option value="9">F9</option>
+        </select>
+
+        <button type="submit">Check Admission</button>
+      </form>
+
+      <div id="resultBox" class="result"></div>
+      <div id="schoolBox" class="result"></div>
+      <div id="courseBox" class="result"></div>
+
+      <button class="share" onclick="share()">Share Result</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
