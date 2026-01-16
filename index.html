@@ -3,103 +3,111 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WAEC Aggregate & Admission Checker</title>
+    <title>WAEC Admission Checker</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
-    <div class="container">
-      <h1>WAEC Admission Checker</h1>
+    <div class="box">
+      <h2>WAEC Admission Checker</h2>
 
-      <form id="calcForm">
-        <select required>
-          <option value="">English</option>
-          <option value="1">A1</option>
-          <option value="2">B2</option>
-          <option value="3">B3</option>
-          <option value="4">C4</option>
-          <option value="5">C5</option>
-          <option value="6">C6</option>
-          <option value="7">D7</option>
-          <option value="8">E8</option>
-          <option value="9">F9</option>
-        </select>
+      <!-- SHS Programme -->
+      <h4>Select SHS Programme</h4>
+      <select id="shsProgram">
+        <option value="">-- Select SHS Programme --</option>
+        <option value="General Science">General Science</option>
+        <option value="Business">Business</option>
+        <option value="General Arts">General Arts</option>
+        <option value="Agric">Agric</option>
+        <option value="Home Economics">Home Economics</option>
+        <option value="Visual Arts">Visual Arts</option>
+        <option value="Technical">Technical</option>
+      </select>
 
-        <select required>
-          <option value="">Maths</option>
-          <option value="1">A1</option>
-          <option value="2">B2</option>
-          <option value="3">B3</option>
-          <option value="4">C4</option>
-          <option value="5">C5</option>
-          <option value="6">C6</option>
-          <option value="7">D7</option>
-          <option value="8">E8</option>
-          <option value="9">F9</option>
-        </select>
+      <!-- University Type Filter -->
+      <h4>University Type Filter</h4>
+      <select id="uniType">
+        <option value="Any">Any</option>
+        <option value="Public">Public</option>
+        <option value="Private">Private</option>
+        <option value="Technical">Technical</option>
+        <option value="College of Education">College of Education</option>
+        <option value="College of Health">College of Health</option>
+      </select>
 
-        <select required>
-          <option value="">Science</option>
-          <option value="1">A1</option>
-          <option value="2">B2</option>
-          <option value="3">B3</option>
-          <option value="4">C4</option>
-          <option value="5">C5</option>
-          <option value="6">C6</option>
-          <option value="7">D7</option>
-          <option value="8">E8</option>
-          <option value="9">F9</option>
-        </select>
+      <!-- Core Subjects -->
+      <h4>Core Subjects</h4>
+      <div class="coreSubjects">
+        <div>
+          <label>English</label>
+          <select data-subject="English" class="grade">
+            <option value="">Select Grade</option>
+            <option value="A1">A1</option>
+            <option value="B2">B2</option>
+            <option value="B3">B3</option>
+            <option value="C4">C4</option>
+            <option value="C5">C5</option>
+            <option value="C6">C6</option>
+            <option value="D7">D7</option>
+            <option value="E8">E8</option>
+            <option value="F9">F9</option>
+          </select>
+        </div>
+        <div>
+          <label>Mathematics</label>
+          <select data-subject="Maths" class="grade">
+            <option value="">Select Grade</option>
+            <option value="A1">A1</option>
+            <option value="B2">B2</option>
+            <option value="B3">B3</option>
+            <option value="C4">C4</option>
+            <option value="C5">C5</option>
+            <option value="C6">C6</option>
+            <option value="D7">D7</option>
+            <option value="E8">E8</option>
+            <option value="F9">F9</option>
+          </select>
+        </div>
+        <div>
+          <label>Science</label>
+          <select data-subject="Science" class="grade">
+            <option value="">Select Grade</option>
+            <option value="A1">A1</option>
+            <option value="B2">B2</option>
+            <option value="B3">B3</option>
+            <option value="C4">C4</option>
+            <option value="C5">C5</option>
+            <option value="C6">C6</option>
+            <option value="D7">D7</option>
+            <option value="E8">E8</option>
+            <option value="F9">F9</option>
+          </select>
+        </div>
+      </div>
 
-        <select required>
-          <option value="">Elective 1</option>
-          <option value="1">A1</option>
-          <option value="2">B2</option>
-          <option value="3">B3</option>
-          <option value="4">C4</option>
-          <option value="5">C5</option>
-          <option value="6">C6</option>
-          <option value="7">D7</option>
-          <option value="8">E8</option>
-          <option value="9">F9</option>
-        </select>
+      <!-- Electives -->
+      <h4>Elective Subjects</h4>
+      <div id="electivesContainer"></div>
+      <button type="button" id="addElectiveBtn">+ Add Elective</button>
 
-        <select required>
-          <option value="">Elective 2</option>
-          <option value="1">A1</option>
-          <option value="2">B2</option>
-          <option value="3">B3</option>
-          <option value="4">C4</option>
-          <option value="5">C5</option>
-          <option value="6">C6</option>
-          <option value="7">D7</option>
-          <option value="8">E8</option>
-          <option value="9">F9</option>
-        </select>
+      <!-- Check Eligibility -->
+      <button id="checkBtn">Check Eligibility</button>
 
-        <select required>
-          <option value="">Elective 3</option>
-          <option value="1">A1</option>
-          <option value="2">B2</option>
-          <option value="3">B3</option>
-          <option value="4">C4</option>
-          <option value="5">C5</option>
-          <option value="6">C6</option>
-          <option value="7">D7</option>
-          <option value="8">E8</option>
-          <option value="9">F9</option>
-        </select>
+      <!-- Inline Messages -->
+      <div id="message"></div>
 
-        <button type="submit">Check Admission</button>
-      </form>
+      <!-- Results -->
+      <div id="result"></div>
 
-      <div id="resultBox" class="result"></div>
-      <div id="schoolBox" class="result"></div>
-      <div id="courseBox" class="result"></div>
-
-      <button class="share" onclick="share()">Share Result</button>
+      <!-- Share / Copy / PDF -->
+      <div id="shareSection">
+        <a id="whatsappLink" target="_blank">Share on WhatsApp</a>
+        <button id="copyBtn">Copy Result</button>
+        <button id="downloadPDF">Download PDF</button>
+      </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="universities.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
